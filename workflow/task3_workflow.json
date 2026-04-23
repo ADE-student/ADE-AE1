@@ -1,0 +1,28 @@
+{
+  "Comment": "A description of my state machine",
+  "StartAt": "Batch_Ingestion",
+  "States": {
+    "Batch_Ingestion": {
+      "Type": "Pass",
+      "Next": "Stream_Ingestion"
+    },
+    "Stream_Ingestion": {
+      "Type": "Pass",
+      "Next": "Glue_ETL_Transform"
+    },
+    "Glue_ETL_Transform": {
+      "Type": "Pass",
+      "Next": "Log_Metadata_DynamoDB"
+    },
+    "Log_Metadata_DynamoDB": {
+      "Type": "Pass",
+      "Next": "Pipeline_Success"
+    },
+    "Pipeline_Success": {
+      "Type": "Pass",
+      "End": true
+    }
+  },
+  "QueryLanguage": "JSONPath"
+}
+
